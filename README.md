@@ -10,7 +10,7 @@ Ad hoc SQL analysis of an online pharmacy's orders, delivery speed, and sales tr
 - pgAdmin
 
 ## Data Model
-![ERD](screenshots/erd.png)
+![ERD](screenshots/erd_pgadmin.png)
 *ERD generated from the PostgreSQL database via pgAdmin.*
 
 9 tables: cities, customers, products, orders, order_items, lab_tests, phlebotomists, lab_bookings, consultations. Period covered: Jan 2025 to Oct 2026.
