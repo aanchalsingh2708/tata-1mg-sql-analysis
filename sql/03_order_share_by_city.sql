@@ -14,4 +14,5 @@ INNER JOIN customers c
 INNER JOIN cities i
     ON c.city_id = i.city_id
 GROUP BY i.city_id, i.city_name
-ORDER BY total_city_order DESC;
+ORDER BY total_city_order DESC
+LIMIT 10;
