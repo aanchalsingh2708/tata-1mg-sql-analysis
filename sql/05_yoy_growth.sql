@@ -1,5 +1,5 @@
--- Fever & Cold fulfilled sales, Sep-Oct 2026 vs Sep-Oct 2025, by region, with YoY growth %
--- Sales = quantity * unit_price, fulfilled items only
+-- Fever & Cold sales, Sep-Oct 2026 vs Sep-Oct 2025, by region, with YoY growth %
+-- Sales = quantity * unit_price; fulfilled items on delivered orders only
 
 with sales_total as (
     select i.region,
@@ -12,6 +12,7 @@ with sales_total as (
     join cities i on c.city_id = i.city_id
     where p.category = 'Fever & Cold'
       and oi.item_status = 'Fulfilled'
+      and o.order_status = 'Delivered'
       and ((o.order_datetime >= '2025-09-01' and o.order_datetime < '2025-11-01')
         or (o.order_datetime >= '2026-09-01' and o.order_datetime < '2026-11-01'))
     group by i.region
